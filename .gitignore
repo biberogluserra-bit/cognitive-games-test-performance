@@ -1,0 +1,22 @@
+# Kişi düzeyindeki ham ve işlenmiş veriler ile yeni çalıştırma çıktıları
+/data/
+/outputs/
+*.csv.gz
+*.zip
+*.npz
+*.log
+*.err
+*.tmp
+*.mp4
+*.docx
+*.pdf
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

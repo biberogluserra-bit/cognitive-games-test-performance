@@ -1,0 +1,9 @@
+ozellik_seti,model,MAE,RMSE,R2
+oyun YOK,Baseline(ortalama),10.8624,13.4045,-0.0
+oyun YOK,Ridge,5.1729,6.6117,0.7567
+oyun YOK,RandomForest,5.2153,6.6537,0.7536
+oyun YOK,HistGradBoost,5.1779,6.6135,0.7566
+oyun VAR,Baseline(ortalama),10.8624,13.4045,-0.0
+oyun VAR,Ridge,5.1097,6.5363,0.7622
+oyun VAR,RandomForest,5.1494,6.5759,0.7593
+oyun VAR,HistGradBoost,5.1165,6.5377,0.7621

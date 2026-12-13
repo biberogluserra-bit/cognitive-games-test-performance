@@ -1,0 +1,4 @@
+﻿Tablo;Satır;Geçerli tekrar;En büyük tahmin farkı;Alt sınır farkı;Üst sınır farkı
+Yaş;12;1000;3,552713679e-15;1,082467449e-14;1,587618925e-14
+Beceri;21;1000;3,363975765e-14;7,915890166e-14;5,329070518e-14
+Beceri çiftleri;63;1000;5,795364189e-14;1,396201669e-08;2,392530618e-13

@@ -1,0 +1,6 @@
+﻿Karşılaştırma;Kişi;MAE;R2
+İlk puanı aynen kullan;21401;6,116220222;0,663065780
+İlk puan ve eğitimdeki ortanca değişim;21401;5,448855545;0,727881197
+Sadece ilk puanla doğrusal regresyon;21401;5,315616618;0,742802746
+Temel Ridge;21401;5,172902604;0,756701295
+Oyun sayılı Ridge;21401;5,109663141;0,762222720

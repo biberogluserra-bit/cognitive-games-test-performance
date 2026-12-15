@@ -14,7 +14,7 @@
 
 ![Oyun sayısına göre beş gruptaki ortalama puan değişimi. En az oynayan grupta 2,03 ve en çok oynayan grupta 4,44 puan.](sonuclar/oyun_gruplari.png)
 
-Grafikteki ortalamalar ham gözlemlere dayanır. İlk sütundaki 918 kişi iki test arasında hiç oyun oynamadı. Puanları yine de ortalama 1,45 arttı. Teste alışma ve kullanıcıların kendi oyun sayılarını seçmesi, puan artışını yorumlarken dikkate alınmalıdır. Çalışma oyunların genel zekâyı artırdığını göstermez.
+Grafikteki ortalamalar ham gözlemlere dayanır ve `02_analiz.py` ile üretilir. İlk sütundaki 21.422 kişinin 918'i iki test arasında hiç oyun oynamadı. Bu 918 kişinin puanları yine de ortalama 1,45 arttı. Teste alışma ve kullanıcıların kendi oyun sayılarını seçmesi, puan artışını yorumlarken dikkate alınmalıdır. Çalışma oyunların genel zekâyı artırdığını göstermez.
 
 ## Yöntem
 
@@ -55,7 +55,7 @@ python3.12 -m venv .venv
 .venv/bin/python calistir.py --hizli
 ```
 
-Hızlı yol 01, 08 ve 09'u çalıştırır. **Tüm analizler** için son komuttaki `--hizli` seçeneğini kaldırın. 06 ve 07 adımlarındaki yeniden örnekleme birkaç dakika sürebilir. Yeni sonuçlar `outputs/` altında oluşur. Hazır tablolar korunur. 08 her çalıştırmada tarihli bir klasör açar. 09 son tamamlanan 08 tablosunu kullanır.
+Hızlı yol 01, 08 ve 09'u çalıştırır. **Tüm analizler** için son komuttaki `--hizli` seçeneğini kaldırın. 06 ve 07 adımlarındaki yeniden örnekleme birkaç dakika sürebilir. Yeni sonuçlar `outputs/` altında, grafikler `outputs/figures/` altında oluşur. Hazır tablolar korunur. 08 her çalıştırmada tarihli bir klasör açar. 09 son tamamlanan 08 tablosunu kullanır.
 
 ## Veri kaynağı
 

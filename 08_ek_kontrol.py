@@ -2,7 +2,7 @@
 """İlk puan, tahmin başarısı ve kişi bazında ek kontroller.
 Çalıştırma sırası için README.md dosyasına bakın.
 Python 3.12 ve requirements.txt ortamıyla çalışır.
-OSMAN_BASE ayarlanmışsa ham veri için o dizini kullanır.
+OSMAN_BASE ayarlanmışsa ham veri ve çıktılar için o dizini kullanır.
 Bu dosya bireysel kayıtları yazmaz ve önceki analiz dosyalarını değiştirmez.
 """
 import os
@@ -114,7 +114,7 @@ a3 = pd.DataFrame(a3,columns=['Model','Kişi','MAE temel','MAE oyunlu','MAE azal
 levels = pd.DataFrame(levels,columns=['Karşılaştırma','Kişi','MAE','R2'])
 groups = pd.DataFrame(desc,columns=['Eğitim çeyrekleriyle oyun sayısı','Kişi','Temel MAE','Oyunlu MAE',
                                     'MAE azalışı','Temel tahmin eksi gerçek','Oyunlu tahmin eksi gerçek'])
-out = HERE / 'outputs' / ('kontrol_08_' + datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
+out = BASE / 'outputs' / ('kontrol_08_' + datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
 out.mkdir(parents=True,exist_ok=False)
 for fn,table in [('01_GI1_duyarlilik',h1),('02_A3_ve_kisi_bazinda_hata',a3),
                  ('03_basit_karsilastirmalar',levels),('04_kesifsel_oyun_gruplari',groups)]:

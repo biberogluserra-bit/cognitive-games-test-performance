@@ -10,6 +10,7 @@
 # =====================================================================
 
 import os
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 import numpy as np
@@ -95,9 +96,53 @@ print("Kaydedildi:", PROC / "analiz_ana_orneklem.csv")
 # ---------------------------------------------------------------------
 baslik("4) EDA: oyun sayisi gruplarina gore ortalama GI_change")
 df["oyun_grubu"] = pd.qcut(df["games_T1T2"], 5, duplicates="drop")
-eda = df.groupby("oyun_grubu", observed=True)["GI_change"].agg(["count", "mean", "std"]).round(3)
+eda_ham = df.groupby("oyun_grubu", observed=True)["GI_change"].agg(["count", "mean", "std"])
+eda = eda_ham.round(3)
 print(eda)
 eda.to_csv(OUT / "eda_oyun_grubu.csv")
+
+
+def tr_sayi(x, basamak=0):
+    """Sayıyı Türkçe biçimde yazar: binlik nokta, ondalık virgül.
+    Yuvarlama yarımı yukarı yapılır (2,025 -> 2,03)."""
+    yuvarlak = Decimal(str(x)).quantize(Decimal(1).scaleb(-basamak), rounding=ROUND_HALF_UP)
+    metin = f"{yuvarlak:,.{basamak}f}"
+    return metin.replace(",", "#").replace(".", ",").replace("#", ".")
+
+
+def oyun_grubu_grafigi(eda, dosya):
+    """README'deki beş oyun grubu grafiği (sonuclar/oyun_gruplari.png).
+    Oyun sayıları tam sayı olduğundan (a, b] aralığı a+1–b olarak yazılır."""
+    araliklar = list(eda.index)
+    etiketler = []
+    for k, aralik in enumerate(araliklar):
+        alt = 0 if k == 0 else int(aralik.left) + 1
+        if k == len(araliklar) - 1:
+            metin = f"{alt} ve üzeri"
+        else:
+            metin = f"{alt}–{int(aralik.right)}"
+        etiketler.append(metin + "\n" + tr_sayi(eda["count"].iloc[k]) + " kişi")
+    renkler = ["#365B70"] * (len(eda) - 1) + ["#00695C"]
+    fig, ax = plt.subplots(figsize=(9.8, 3.4))
+    cubuk = ax.bar(range(len(eda)), eda["mean"], width=0.6, color=renkler, zorder=2)
+    for c, deger in zip(cubuk, eda["mean"]):
+        ax.text(c.get_x() + c.get_width() / 2, deger + 0.08, tr_sayi(deger, 2),
+                ha="center", va="bottom", fontsize=13, fontweight="bold", color="#1B2F3E")
+    ax.set_xticks(range(len(eda)), etiketler, fontsize=11)
+    ax.set_xlabel("İki test arasında oynanan oyun sayısı (beş eşit büyüklükte grup)", fontsize=11)
+    ax.set_ylabel("Ortalama puan değişimi\n(ikinci test − ilk test)", fontsize=11)
+    ax.set_ylim(0, max(5, float(eda["mean"].max()) + 0.8))
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: tr_sayi(v)))
+    ax.grid(axis="y", color="#DDE3E6", zorder=0)
+    for kenar in ("top", "right", "left"):
+        ax.spines[kenar].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.tight_layout()
+    fig.savefig(dosya, dpi=200)
+    plt.close(fig)
+
+
+oyun_grubu_grafigi(eda_ham, FIG / "oyun_gruplari.png")  # yuvarlanmamış ortalamalar
 
 print("\nKorelasyonlar (Pearson):")
 kor = df[["GI_change", "log2_games", "games_T1T2", "GI1", "age", "log2_pre"]].corr().round(3)
